@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>AMANDAH Customer Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#18392B; --forest2:#214D3A; --deep:#0F2319;
+  --cream:#F7F3EA; --cream2:#EFE8D8; --gold:#C8A96B;
+  --gold2:#F0E8D0; --surface:#fff; --border:#D9DDD6;
+  --text:#1B1B1B; --muted:#6F746F; --danger:#9A2E2E;
+  --shadow:0 5px 24px rgba(24,57,43,.12);
+  --soft:0 2px 12px rgba(24,57,43,.08);
+  --nav:74px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#20201e;color:var(--text);display:flex;justify-content:center;min-height:100svh;overflow:hidden}
+.app{width:100%;max-width:430px;height:100svh;background:var(--cream);position:relative;overflow:hidden}
+@media(min-width:431px){body{padding:22px}.app{height:calc(100svh - 44px);border-radius:42px;box-shadow:0 20px 70px rgba(0,0,0,.45)}}
+.screen{position:absolute;inset:0;background:var(--cream);display:flex;flex-direction:column;transform:translateX(105%);transition:.35s ease;z-index:1}
+.screen.active{transform:translateX(0);z-index:5}
+.scroll{flex:1;overflow:auto;padding-bottom:calc(var(--nav) + 95px);scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.status{height:34px;padding:12px 22px 4px;display:flex;justify-content:space-between;font-weight:700;font-size:14px;background:var(--cream);flex-shrink:0}
+.brand{font-family:Cinzel,serif;letter-spacing:4px;color:var(--forest);font-weight:700}
+.smallbrand{font-size:8px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted);text-align:center}
+.top{display:flex;align-items:center;justify-content:space-between;padding:10px 20px 12px;gap:12px}
+.iconbtn,.back{width:40px;height:40px;border-radius:13px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;box-shadow:var(--soft);cursor:pointer}
+.logo{text-align:center}.logo .brand{font-size:19px;line-height:1}
+.h1{font-family:Cinzel,serif;font-size:26px;color:var(--forest);line-height:1.1}
+.h2{font-family:Cinzel,serif;font-size:17px;font-weight:700;color:var(--text);letter-spacing:.5px}
+.muted{color:var(--muted)} .tiny{font-size:12px}.small{font-size:13px}.bold{font-weight:700}
+.pad{padding:0 20px}.section{padding:0 20px;margin-top:18px}
+.input{width:100%;height:50px;border-radius:15px;border:1.5px solid var(--border);background:white;padding:0 15px;font:inherit;outline:none}
+.input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,169,107,.18)}
+.btn{height:50px;border:0;border-radius:16px;background:var(--forest);color:white;font-weight:800;font-family:'DM Sans';cursor:pointer;box-shadow:var(--soft)}
+.btn.gold{background:var(--gold);color:var(--deep)}.btn.outline{background:white;color:var(--forest);border:1.5px solid var(--border)}.btn.danger{background:var(--danger)}
+.card{background:white;border:1px solid var(--border);border-radius:22px;box-shadow:var(--soft);padding:16px}
+.row{display:flex;align-items:center;gap:10px}.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.search{margin:4px 20px 16px;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:13px 14px;box-shadow:var(--soft)}
+.search input{border:0;outline:0;flex:1;font:inherit;background:transparent}
+.address{display:flex;align-items:center;gap:8px;padding:0 20px 12px}
+.banner{margin:0 20px;background:linear-gradient(135deg,var(--deep),var(--forest2));border-radius:24px;height:165px;color:white;position:relative;overflow:hidden;padding:22px;box-shadow:var(--shadow)}
+.banner:after{content:"🍝";position:absolute;right:18px;bottom:10px;font-size:86px;opacity:.7}
+.banner .eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+.banner h2{font-family:Cinzel,serif;font-size:25px;margin:7px 0}
+.chips{overflow:auto;display:flex;gap:9px;padding:0 20px 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{background:white;border:1.5px solid var(--border);border-radius:16px;padding:10px 14px;min-width:max-content;box-shadow:var(--soft);font-weight:700;font-size:13px}
+.chip.active{background:var(--forest);color:white;border-color:var(--forest)}
+.foodgrid{display:flex;gap:14px;overflow:auto;padding:0 20px 8px;scrollbar-width:none}.foodgrid::-webkit-scrollbar{display:none}
+.foodcard{width:165px;flex:0 0 165px;background:white;border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:var(--soft)}
+.foodimg{height:112px;background:linear-gradient(135deg,#2c1b0e,#49311f);display:grid;place-items:center;font-size:48px;position:relative}
+.vegdot{position:absolute;left:9px;top:9px;width:18px;height:18px;border:2px solid #3ca456;border-radius:4px;background:white}.vegdot:after{content:"";position:absolute;inset:4px;background:#3ca456;border-radius:50%}
+.nonveg{border-color:#c73737}.nonveg:after{background:#c73737}
+.foodbody{padding:11px}.foodname{font-weight:800;font-size:14px}.desc{color:var(--muted);font-size:11.5px;line-height:1.35;margin:4px 0 10px}
+.price{font-weight:900;color:var(--forest)}
+.qty{display:flex;align-items:center;border:1.5px solid var(--forest);border-radius:999px;overflow:hidden;height:31px;background:white}
+.qty button{width:30px;height:29px;border:0;background:var(--forest);color:white;font-weight:900;font-size:17px}.qty span{min-width:28px;text-align:center;font-weight:900;color:var(--forest)}
+.add{width:31px;height:31px;border:0;border-radius:50%;background:var(--forest);color:white;font-size:20px;font-weight:800}
+.listitem{margin:0 20px 12px;background:white;border:1px solid var(--border);border-radius:18px;display:flex;gap:12px;align-items:center;padding:12px;box-shadow:var(--soft)}
+.thumb{width:72px;height:72px;border-radius:15px;background:linear-gradient(135deg,#1b2d1a,#314d2b);display:grid;place-items:center;font-size:34px;flex-shrink:0}
+.fab{position:absolute;right:20px;bottom:calc(var(--nav) + 16px);z-index:60;background:var(--forest);color:white;border:0;border-radius:999px;padding:14px 18px;font-family:Cinzel,serif;font-weight:800;letter-spacing:1px;box-shadow:var(--shadow)}
+.nav{position:absolute;left:0;right:0;bottom:0;height:var(--nav);background:white;border-top:1px solid var(--border);display:flex;z-index:70;box-shadow:0 -6px 24px rgba(24,57,43,.08)}
+.navitem{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10.5px;color:var(--muted);font-weight:700;cursor:pointer}
+.navitem.active{color:var(--forest)}
+.toast{position:absolute;left:50%;bottom:calc(var(--nav) + 85px);transform:translateX(-50%) translateY(20px);background:#191919;color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;opacity:0;transition:.25s;z-index:100;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.otp{display:flex;gap:9px}.otp input{width:45px;height:52px;text-align:center;font-size:22px;font-weight:800;border-radius:14px;border:1.5px solid var(--border)}
+.center{display:flex;align-items:center;justify-content:center;text-align:center}.full{height:100%}
+.map{height:205px;background:var(--forest);border-radius:24px;margin:0 20px 16px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.map:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 28px,rgba(200,169,107,.16) 29px),repeating-linear-gradient(90deg,transparent 0 28px,rgba(200,169,107,.16) 29px)}
+.pin{position:absolute;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:white;box-shadow:var(--shadow)}.pin.r{left:25%;top:28%;background:var(--gold)}.pin.d{right:20%;top:55%;animation:float 2s infinite}.pin.h{right:16%;top:22%}@keyframes float{50%{transform:translate(8px,-8px)}}
+.stepper{display:flex;align-items:flex-start;padding:6px 0}.step{flex:1;text-align:center;position:relative}.dot{width:32px;height:32px;background:var(--border);border-radius:50%;margin:auto;display:grid;place-items:center;color:white;font-weight:800}.dot.done{background:var(--forest)}.dot.now{background:var(--gold);color:var(--deep)}
+.step:not(:last-child):after{content:"";position:absolute;height:2px;background:var(--border);left:calc(50% + 16px);right:calc(-50% + 16px);top:16px}.step.done:after{background:var(--forest)}
+.table{width:100%;border-collapse:collapse}.table td{padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:120;display:none;align-items:flex-end}.modal.show{display:flex}.sheet{background:white;border-radius:28px 28px 0 0;width:100%;padding:20px;max-height:80svh;overflow:auto}
+.menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.menuTile{height:92px;border-radius:20px;background:var(--cream);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-direction:column;font-weight:900}
+.badge{background:var(--gold2);color:var(--forest);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:900}.dangerText{color:var(--danger)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="toast" id="toast"></div>
+
+  <section class="screen active" id="splash">
+    <div class="center full" style="flex-direction:column;padding:40px">
+      <div style="width:100px;height:100px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;margin-bottom:24px;background:#fff;box-shadow:var(--shadow)">
+        <div class="brand" style="font-size:34px;letter-spacing:1px">A</div>
+      </div>
+      <div class="brand" style="font-size:26px">AMANDAH</div>
+      <div class="smallbrand">Café & Restaurant</div>
+      <button class="btn" style="width:100%;margin-top:44px" onclick="go('login')">Get Started</button>
+    </div>
+  </section>
+
+  <section class="screen" id="login">
+    <div class="status"><span>9:41</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('splash')">‹</button><div class="logo"><div class="brand">AMANDAH</div><div class="smallbrand">Café & Restaurant</div></div><div style="width:40px"></div></div>
+    <div class="scroll pad" style="padding-top:45px">
+      <h1 class="h1">Welcome back</h1><p class="muted" style="margin:10px 0 28px">Enter your mobile number to continue.</p>
+      <input class="input" value="+91 " inputmode="tel">
+      <button class="btn" style="width:100%;margin-top:18px" onclick="go('otp')">Send OTP</button>
+    </div>
+  </section>
+
+  <section class="screen" id="otp">
+    <div class="status"><span>9:41</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('login')">‹</button><div class="h2">Verify OTP</div><div style="width:40px"></div></div>
+    <div class="scroll pad" style="padding-top:45px">
+      <h1 class="h1">Enter code</h1><p class="muted" style="margin:10px 0 25px">We sent a 6-digit OTP to your phone.</p>
+      <div class="otp"><input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"></div>
+      <button class="btn" style="width:100%;margin-top:24px" onclick="go('profileSetup')">Verify</button>
+    </div>
+  </section>
+
+  <section class="screen" id="profileSetup">
+    <div class="status"><span>9:42</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('otp')">‹</button><div class="h2">Profile Setup</div><div style="width:40px"></div></div>
+    <div class="scroll pad" style="padding-top:25px">
+      <div class="center" style="flex-direction:column;margin:15px 0 28px"><div style="width:88px;height:88px;border-radius:50%;background:#fff;border:1px solid var(--border);display:grid;place-items:center;font-size:34px">👤</div><span class="badge" style="margin-top:10px">Optional photo</span></div>
+      <input class="input" placeholder="Full name" value="Gyan">
+      <input class="input" placeholder="Email address" style="margin-top:12px" value="gyan@example.com">
+      <button class="btn" style="width:100%;margin-top:20px" onclick="go('location')">Continue</button>
+    </div>
+  </section>
+
+  <section class="screen" id="location">
+    <div class="status"><span>9:42</span><span>●●●</span></div>
+    <div class="center full" style="flex-direction:column;padding:28px">
+      <div style="font-size:64px;margin-bottom:16px">📍</div><h1 class="h1">Enable location</h1>
+      <p class="muted" style="margin:10px 0 26px">We need your location to check delivery availability.</p>
+      <button class="btn" style="width:100%" onclick="go('deliveryCheck')">Allow Location</button>
+      <button class="btn outline" style="width:100%;margin-top:12px" onclick="go('addresses')">Enter Manually</button>
+    </div>
+  </section>
+
+  <section class="screen" id="deliveryCheck">
+    <div class="center full" style="flex-direction:column;padding:28px">
+      <div style="font-size:60px;margin-bottom:16px">✅</div><h1 class="h1">We deliver here</h1>
+      <p class="muted" style="margin:10px 0 26px">Your address is inside AMANDAH delivery range.</p>
+      <button class="btn" style="width:100%" onclick="go('home')">Start Ordering</button>
+      <button class="btn outline" style="width:100%;margin-top:12px" onclick="go('outRange')">Preview out of range</button>
+    </div>
+  </section>
+
+  <section class="screen" id="outRange">
+    <div class="center full" style="flex-direction:column;padding:28px">
+      <div style="font-size:60px;margin-bottom:16px">🚫</div><h1 class="h1">Not deliverable</h1>
+      <p class="muted" style="margin:10px 0 26px">This location is currently outside our delivery range.</p>
+      <button class="btn" style="width:100%" onclick="go('addresses')">Change Address</button>
+      <button class="btn outline" style="width:100%;margin-top:12px" onclick="callRestaurant()">Contact Restaurant</button>
+    </div>
+  </section>
+
+  <section class="screen" id="home">
+    <div class="status"><span>9:43</span><span>●●●</span></div>
+    <div class="top">
+      <button class="iconbtn" onclick="openMenu()">☰</button><div class="logo"><div class="brand">AMANDAH</div><div class="smallbrand">Café & Restaurant</div></div><button class="iconbtn" onclick="go('notifications')">🔔</button>
+    </div>
+    <div class="scroll">
+      <div class="address"><span>📍</span><div><div class="tiny muted">Deliver to</div><div class="bold" onclick="go('addresses')">Home · 120 ft ▾</div></div></div>
+      <div class="search" onclick="go('search')"><span>🔎</span><input placeholder="Search dishes, cuisines…" disabled><span>🎛️</span></div>
+      <div class="banner"><div class="eyebrow">Chef's selection</div><h2>Premium Dining<br>at Home</h2><p class="small" style="opacity:.7">Freshly prepared from AMANDAH kitchen.</p><button class="btn gold" style="height:36px;padding:0 15px;margin-top:12px">Order Now</button></div>
+      <div class="section"><div class="between"><h2 class="h2">Preference</h2></div></div>
+      <div class="chips"><button class="chip active" onclick="toggleChip(this)">Veg</button><button class="chip" onclick="toggleChip(this)">Non-Veg</button></div>
+      <div class="section"><div class="between"><h2 class="h2">Categories</h2><span class="small bold" onclick="go('menu')">See all</span></div></div>
+      <div class="chips" id="categories"></div>
+      <div class="section"><div class="between"><h2 class="h2">Recommended</h2><span class="small bold" onclick="go('menu')">See all</span></div></div>
+      <div class="foodgrid" id="recommended"></div>
+      <div class="section"><div class="between"><h2 class="h2">Popular Items</h2><span class="small bold" onclick="go('menu')">See all</span></div></div>
+      <div id="popular"></div>
+    </div>
+    <button class="fab" onclick="openMenu()">🍽 MENU</button>
+    <nav class="nav"></nav>
+  </section>
+
+  <section class="screen" id="search">
+    <div class="status"><span>9:44</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('home')">‹</button><div class="h2">Search</div><div style="width:40px"></div></div>
+    <div class="search"><span>🔎</span><input id="searchBox" placeholder="Search food..." oninput="renderSearch()"></div>
+    <div class="scroll" id="searchResults"></div>
+    <nav class="nav"></nav>
+  </section>
+
+  <section class="screen" id="menu">
+    <div class="status"><span>9:44</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('home')">‹</button><div class="h2">Full Menu</div><button class="iconbtn" onclick="go('cart')">🛒</button></div>
+    <div class="chips" id="menuCats"></div>
+    <div class="scroll" id="menuList"></div>
+    <button class="fab" onclick="go('cart')">🛒 CART</button>
+    <nav class="nav"></nav>
+  </section>
+
+  <section class="screen" id="itemDetail">
+    <div class="status"><span>9:45</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('menu')">‹</button><div class="h2">Item Details</div><button class="iconbtn" onclick="go('cart')">🛒</button></div>
+    <div class="scroll" id="itemDetailBody"></div>
+    <nav class="nav"></nav>
+  </section>
+
+  <section class="screen" id="cart">
+    <div class="status"><span>9:46</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('home')">‹</button><div class="h2">Cart</div><button class="iconbtn" onclick="cart={} ; renderAll(); toast('Cart cleared')">🗑</button></div>
+    <div class="scroll pad" id="cartBody"></div>
+    <nav class="nav"></nav>
+  </section>
+
+  <section class="screen" id="checkout">
+    <div class="status"><span>9:47</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('cart')">‹</button><div class="h2">Checkout</div><div style="width:40px"></div></div>
+    <div class="scroll pad">
+      <div class="card" style="margin-bottom:14px"><div class="between"><div><b>Delivery Address</b><p class="small muted">Home · Gangapur Road, Nashik</p></div><button class="btn outline" style="height:36px;padding:0 12px" onclick="go('addresses')">Change</button></div></div>
+      <div class="card" style="margin-bottom:14px"><b>Delivery Instructions</b><textarea class="input" style="height:88px;margin-top:12px;padding-top:12px" placeholder="Add instructions for restaurant/delivery"></textarea></div>
+      <div class="card" id="checkoutSummary"></div>
+      <button class="btn" style="width:100%;margin-top:16px" onclick="go('payment')">Proceed to Payment</button>
+    </div>
+  </section>
+
+  <section class="screen" id="payment">
+    <div class="status"><span>9:48</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('checkout')">‹</button><div class="h2">Payment</div><div style="width:40px"></div></div>
+    <div class="scroll pad">
+      <div class="card"><b>Choose payment method</b><div style="margin-top:14px;display:grid;gap:10px"><button class="btn outline">UPI</button><button class="btn outline">Card</button><button class="btn outline">Net Banking</button></div></div>
+      <button class="btn" style="width:100%;margin-top:16px" onclick="placeOrder()">Pay & Place Order</button>
+      <button class="btn danger" style="width:100%;margin-top:12px" onclick="go('paymentFail')">Preview Failure</button>
+    </div>
+  </section>
+
+  <section class="screen" id="orderSuccess">
+    <div class="center full" style="flex-direction:column;padding:28px">
+      <div style="font-size:66px">✅</div><h1 class="h1" style="margin-top:16px">Order placed</h1><p class="muted" style="margin:10px 0 24px">Waiting for restaurant approval.</p>
+      <button class="btn" style="width:100%" onclick="go('orders')">Track Order</button>
+      <button class="btn outline" style="width:100%;margin-top:12px" onclick="go('home')">Back Home</button>
+    </div>
+  </section>
+
+  <section class="screen" id="paymentFail">
+    <div class="center full" style="flex-direction:column;padding:28px">
+      <div style="font-size:66px">⚠️</div><h1 class="h1" style="margin-top:16px">Payment failed</h1><p class="muted" style="margin:10px 0 24px">No amount was deducted. Try again.</p>
+      <button class="btn" style="width:100%" onclick="go('payment')">Retry Payment</button>
+      <button class="btn outline" style="width:100%;margin-top:12px" onclick="go('cart')">Back to Cart</button>
+    </div>
+  </section>
+
+  <section class="screen" id="orders">
+    <div class="status"><span>9:49</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('home')">‹</button><div class="h2">Orders</div><div style="width:40px"></div></div>
+    <div class="scroll pad">
+      <div class="card" onclick="go('orderDetail')" style="margin-bottom:14px"><div class="between"><div><b>Order #AM1024</b><p class="small muted">Preparing · ₹1,240</p></div><span class="badge">Active</span></div></div>
+      <div class="card"><div><b>Order #AM1019</b><p class="small muted">Delivered · Yesterday · ₹860</p></div><button class="btn outline" style="width:100%;height:40px;margin-top:12px" onclick="toast('Reorder added')">Reorder</button></div>
+    </div>
+    <nav class="nav"></nav>
+  </section>
+
+  <section class="screen" id="orderDetail">
+    <div class="status"><span>9:50</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('orders')">‹</button><div class="h2">Order Detail</div><div style="width:40px"></div></div>
+    <div class="scroll pad">
+      <div class="card"><h2 class="h2">Order #AM1024</h2><p class="muted small">Placed at 9:42 PM</p><div class="stepper" style="margin-top:18px"><div class="step done"><div class="dot done">✓</div><p class="tiny">Placed</p></div><div class="step done"><div class="dot done">✓</div><p class="tiny">Accepted</p></div><div class="step"><div class="dot now">3</div><p class="tiny">Preparing</p></div><div class="step"><div class="dot">4</div><p class="tiny">Delivery</p></div></div></div>
+      <button class="btn" style="width:100%;margin-top:14px" onclick="go('tracking')">View Live Tracking</button>
+      <button class="btn outline" style="width:100%;margin-top:12px" onclick="toast('Cancel available only before restaurant accepts')">Cancel Order</button>
+    </div>
+  </section>
+
+  <section class="screen" id="tracking">
+    <div class="status"><span>9:51</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('orders')">‹</button><div><div class="h2">Live Tracking</div><p class="tiny muted">Order #AM1024</p></div><button class="iconbtn" onclick="callRestaurant()">☎</button></div>
+    <div class="scroll">
+      <div class="map"><div class="pin r">🍽</div><div class="pin d">🛵</div><div class="pin h">🏠</div></div>
+      <div class="pad"><div class="card" style="background:var(--forest);color:white;margin-bottom:14px"><div class="between"><div><p class="tiny" style="color:var(--gold)">ETA</p><h2 style="font-family:Cinzel">18 minutes</h2><p class="small" style="opacity:.7">Your order is out for delivery</p></div><div style="font-size:42px">🛵</div></div></div>
+      <div class="card" style="margin-bottom:14px"><h2 class="h2">Order status</h2><div class="stepper" style="margin-top:16px"><div class="step done"><div class="dot done">✓</div><p class="tiny">Placed</p></div><div class="step done"><div class="dot done">✓</div><p class="tiny">Preparing</p></div><div class="step"><div class="dot now">3</div><p class="tiny">On way</p></div><div class="step"><div class="dot">4</div><p class="tiny">Delivered</p></div></div></div>
+      <div class="card" style="margin-bottom:14px"><div class="between"><div class="row"><div style="font-size:38px">👨‍🍳</div><div><b>Rahul</b><p class="small muted">Delivery staff · AMANDAH</p></div></div><button class="btn outline" style="height:38px;padding:0 12px" onclick="toast('Owner decision: direct or masked calling')">Call</button></div></div>
+      <div class="card"><b>Delivery Instructions</b><p class="small muted" style="margin-top:6px">Please call when near the gate.</p></div></div>
+    </div>
+    <nav class="nav"></nav>
+  </section>
+
+  <section class="screen" id="notifications">
+    <div class="status"><span>9:52</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('home')">‹</button><div class="h2">Notifications</div><div style="width:40px"></div></div>
+    <div class="scroll pad"><div class="card" style="margin-bottom:12px"><b>Order accepted</b><p class="small muted">Your order is now preparing.</p></div><div class="card"><b>Special offer</b><p class="small muted">New chef's specials available today.</p></div></div>
+  </section>
+
+  <section class="screen" id="profile">
+    <div class="status"><span>9:53</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('home')">‹</button><div class="h2">Profile</div><div style="width:40px"></div></div>
+    <div class="scroll pad">
+      <div class="card center" style="flex-direction:column;margin-bottom:14px"><div style="font-size:48px">👤</div><b style="margin-top:8px">Gyan</b><p class="small muted">gyan@example.com</p></div>
+      <button class="btn outline" style="width:100%;margin-bottom:10px" onclick="go('addresses')">Saved Addresses</button>
+      <button class="btn outline" style="width:100%;margin-bottom:10px" onclick="go('help')">Help & Support</button>
+      <button class="btn danger" style="width:100%" onclick="go('logout')">Logout</button>
+    </div>
+    <nav class="nav"></nav>
+  </section>
+
+  <section class="screen" id="addresses">
+    <div class="status"><span>9:54</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('home')">‹</button><div class="h2">Saved Addresses</div><button class="iconbtn" onclick="toast('Add address')">＋</button></div>
+    <div class="scroll pad"><div class="card" style="margin-bottom:12px"><div class="between"><div><b>Home</b><p class="small muted">Gangapur Road, Nashik</p></div><span class="badge">Default</span></div></div><div class="card"><b>Office</b><p class="small muted">Satpur, Nashik</p></div></div>
+  </section>
+
+  <section class="screen" id="help">
+    <div class="status"><span>9:55</span><span>●●●</span></div>
+    <div class="top"><button class="back" onclick="go('profile')">‹</button><div class="h2">Help</div><div style="width:40px"></div></div>
+    <div class="scroll pad"><button class="btn" style="width:100%;margin-bottom:12px" onclick="callRestaurant()">Call Restaurant</button><div class="card"><b>FAQs</b><p class="small muted" style="margin-top:8px">Payment, refunds, delivery range and order support.</p></div></div>
+  </section>
+
+  <section class="screen" id="logout">
+    <div class="center full" style="flex-direction:column;padding:28px"><h1 class="h1">Logout?</h1><p class="muted" style="margin:12px 0 24px">You will need OTP to login again.</p><button class="btn danger" style="width:100%" onclick="go('login')">Logout</button><button class="btn outline" style="width:100%;margin-top:12px" onclick="go('profile')">Cancel</button></div>
+  </section>
+
+  <div class="modal" id="menuSheet" onclick="if(event.target.id==='menuSheet')closeMenu()">
+    <div class="sheet"><div class="between" style="margin-bottom:16px"><h2 class="h2">AMANDAH Menu</h2><button class="iconbtn" onclick="closeMenu()">×</button></div><div class="menuGrid" id="menuGrid"></div></div>
+  </div>
+</div>
+
+<script>
+const items=[
+ {id:1,name:'Truffle Pasta',cat:'Pasta',price:390,emoji:'🍝',veg:true,desc:'Creamy sauce, parmesan, truffle aroma'},
+ {id:2,name:'Paneer Tikka',cat:'Starters',price:320,emoji:'🍢',veg:true,desc:'Charcoal roasted paneer with spices'},
+ {id:3,name:'Chicken Caesar',cat:'Salads',price:360,emoji:'🥗',veg:false,desc:'Romaine, grilled chicken, parmesan'},
+ {id:4,name:'Burrata Salad',cat:'Salads',price:420,emoji:'🧀',veg:true,desc:'Tomato, basil oil, creamy burrata'},
+ {id:5,name:'Butter Chicken',cat:'Indian',price:440,emoji:'🍛',veg:false,desc:'Rich creamy tomato gravy'},
+ {id:6,name:'Dal Makhani',cat:'Indian',price:280,emoji:'🥘',veg:true,desc:'Slow cooked black lentils'},
+ {id:7,name:'Garlic Naan',cat:'Breads',price:90,emoji:'🫓',veg:true,desc:'Tandoor bread with garlic butter'},
+ {id:8,name:'Cold Coffee',cat:'Drinks',price:180,emoji:'☕',veg:true,desc:'Chilled creamy coffee'},
+ {id:9,name:'Crème Brûlée',cat:'Desserts',price:260,emoji:'🍮',veg:true,desc:'Classic vanilla custard'},
+];
+const cats=['All','Indian','Starters','Pasta','Salads','Breads','Drinks','Desserts'];
+let current='home', selectedCat='All', cart={}, selectedItem=items[0];
+
+function $(id){return document.getElementById(id)}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');current=id;renderNav();renderAll();closeMenu();}
+function renderNav(){document.querySelectorAll('.nav').forEach(nav=>{nav.innerHTML=['home','search','orders','profile'].map(id=>`<div class="navitem ${current===id?'active':''}" onclick="go('${id}')"><div style="font-size:21px">${id==='home'?'⌂':id==='search'?'⌕':id==='orders'?'▣':'◉'}</div><div>${id[0].toUpperCase()+id.slice(1)}</div></div>`).join('')})}
+function qtyControl(id){const q=cart[id]||0; if(q===0)return `<button class="add" onclick="event.stopPropagation();add(${id})">+</button>`; return `<div class="qty" onclick="event.stopPropagation()"><button onclick="sub(${id})">−</button><span>${q}</span><button onclick="add(${id})">+</button></div>`}
+function add(id){cart[id]=(cart[id]||0)+1;renderAll();toast('Added to cart')}
+function sub(id){if(cart[id]){cart[id]--;if(cart[id]<=0)delete cart[id];renderAll();}}
+function openItem(id){selectedItem=items.find(x=>x.id===id);go('itemDetail')}
+function renderFoodCard(it){return `<div class="foodcard" onclick="openItem(${it.id})"><div class="foodimg">${it.emoji}<div class="vegdot ${it.veg?'':'nonveg'}"></div></div><div class="foodbody"><div class="foodname">${it.name}</div><div class="desc">${it.desc}</div><div class="between"><div class="price">₹${it.price}</div>${qtyControl(it.id)}</div></div></div>`}
+function renderListItem(it){return `<div class="listitem" onclick="openItem(${it.id})"><div class="thumb">${it.emoji}</div><div style="flex:1"><div class="foodname">${it.name}</div><div class="desc">${it.desc}</div><div class="row"><span class="price">₹${it.price}</span><span class="tiny muted">★ 4.${it.id+2}</span></div></div>${qtyControl(it.id)}</div>`}
+function renderAll(){
+ $('categories').innerHTML=cats.map(c=>`<button class="chip ${c===selectedCat?'active':''}" onclick="selectedCat='${c}';renderAll()">${c}</button>`).join('');
+ $('menuCats').innerHTML=cats.map(c=>`<button class="chip ${c===selectedCat?'active':''}" onclick="selectedCat='${c}';renderAll()">${c}</button>`).join('');
+ $('menuGrid').innerHTML=cats.filter(c=>c!=='All').map(c=>`<div class="menuTile" onclick="selectedCat='${c}';closeMenu();go('menu')"><div style="font-size:26px">🍽</div>${c}</div>`).join('');
+ const filtered=selectedCat==='All'?items:items.filter(i=>i.cat===selectedCat);
+ $('recommended').innerHTML=items.slice(0,5).map(renderFoodCard).join('');
+ $('popular').innerHTML=items.slice(4,9).map(renderListItem).join('');
+ $('menuList').innerHTML=filtered.map(renderListItem).join('');
+ renderSearch(); renderCart(); renderItem(); renderNav();
+}
+function renderSearch(){const q=($('searchBox')?.value||'').toLowerCase(); if(!$('searchResults'))return; const arr=items.filter(i=>i.name.toLowerCase().includes(q)||i.cat.toLowerCase().includes(q)); $('searchResults').innerHTML=arr.length?arr.map(renderListItem).join(''):`<div class="pad"><div class="card center">No items found</div></div>`}
+function renderItem(){if(!$('itemDetailBody'))return; const it=selectedItem; $('itemDetailBody').innerHTML=`<div style="height:260px;background:linear-gradient(135deg,var(--deep),var(--forest));display:grid;place-items:center;font-size:96px">${it.emoji}</div><div class="pad" style="margin-top:-28px"><div class="card"><div class="between"><div><h1 class="h1">${it.name}</h1><p class="muted">${it.desc}</p></div><div class="vegdot ${it.veg?'':'nonveg'}" style="position:relative;left:auto;top:auto"></div></div><h2 class="price" style="margin:18px 0">₹${it.price}</h2><textarea class="input" style="height:86px;padding-top:12px" placeholder="Add cooking instructions"></textarea><div style="margin-top:16px">${qtyControl(it.id)}</div></div></div>`}
+function totals(){let subtotal=0,count=0;Object.keys(cart).forEach(id=>{const it=items.find(x=>x.id==id);subtotal+=it.price*cart[id];count+=cart[id]});let tax=Math.round(subtotal*.05),delivery=subtotal?40:0;return{subtotal,tax,delivery,total:subtotal+tax+delivery,count}}
+function renderCart(){const t=totals(); const rows=Object.keys(cart).map(id=>{const it=items.find(x=>x.id==id);return `<div class="between" style="padding:10px 0;border-bottom:1px solid var(--border)"><div><b>${it.name}</b><p class="small muted">₹${it.price}</p></div>${qtyControl(it.id)}</div>`}).join('');
+ if($('cartBody')) $('cartBody').innerHTML=t.count?`<div class="card">${rows}</div><div class="card" style="margin-top:14px">${summaryHtml()}</div><button class="btn" style="width:100%;margin-top:16px" onclick="go('checkout')">Checkout</button>`:`<div class="center" style="height:60svh;flex-direction:column"><div style="font-size:60px">🛒</div><h1 class="h1">Cart is empty</h1><button class="btn" style="width:100%;margin-top:18px" onclick="go('menu')">Browse Menu</button></div>`;
+ if($('checkoutSummary')) $('checkoutSummary').innerHTML=summaryHtml();
+}
+function summaryHtml(){const t=totals();return `<b>Bill Summary</b><table class="table"><tr><td>Subtotal</td><td style="text-align:right">₹${t.subtotal}</td></tr><tr><td>Taxes</td><td style="text-align:right">₹${t.tax}</td></tr><tr><td>Delivery</td><td style="text-align:right">₹${t.delivery}</td></tr><tr><td><b>Total</b></td><td style="text-align:right"><b>₹${t.total}</b></td></tr></table>`}
+function placeOrder(){cart={}; renderAll(); go('orderSuccess')}
+function toggleChip(el){el.classList.toggle('active')}
+function openMenu(){$('menuSheet').classList.add('show')}
+function closeMenu(){$('menuSheet').classList.remove('show')}
+function callRestaurant(){toast('Calling restaurant...')}
+renderAll();
+</script>
+</body>
+</html>
